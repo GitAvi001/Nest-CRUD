@@ -1,0 +1,19 @@
+services:
+  #Maps to the database defined in .env file
+  postgres:
+    image: postgres:14-alpine
+    container_name: nest_postgres_db
+    restart: always
+    ports:
+      # This maps the internal container port 5432 to the external port 5435
+      - "${POSTGRES_PORT}:5432" 
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      # This saves your data outside the container so it persists across restarts
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
